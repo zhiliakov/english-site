@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Иванова Иванна Ивановна | Репетитор английского языка</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--bg:#08111f;
+--card:rgba(255,255,255,.08);
+--border:rgba(255,255,255,.15);
+--text:#ffffff;
+--muted:#b8c3d9;
+--accent:#4f8cff;
+--accent2:#6de6c2;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Inter',sans-serif;
+background:var(--bg);
+color:var(--text);
+overflow-x:hidden;
+}
+
+body::before{
+content:"";
+position:fixed;
+width:700px;
+height:700px;
+background:#3768ff;
+filter:blur(220px);
+opacity:.25;
+top:-200px;
+right:-100px;
+z-index:-2;
+}
+
+body::after{
+content:"";
+position:fixed;
+width:700px;
+height:700px;
+background:#11c7a1;
+filter:blur(250px);
+opacity:.18;
+bottom:-250px;
+left:-100px;
+z-index:-2;
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+padding:0 24px;
+}
+
+header{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+backdrop-filter:blur(20px);
+background:rgba(8,17,31,.5);
+border-bottom:1px solid rgba(255,255,255,.08);
+z-index:1000;
+}
+
+nav{
+height:80px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-weight:800;
+font-size:22px;
+}
+
+.menu{
+display:flex;
+gap:30px;
+}
+
+.menu a{
+color:white;
+text-decoration:none;
+opacity:.8;
+transition:.3s;
+}
+
+.menu a:hover{
+opacity:1;
+}
+
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+padding-top:80px;
+}
+
+.hero-grid{
+display:grid;
+grid-template-columns:1.1fr .9fr;
+gap:60px;
+align-items:center;
+}
+
+.badge{
+display:inline-block;
+padding:10px 16px;
+border-radius:100px;
+background:rgba(255,255,255,.08);
+border:1px solid rgba(255,255,255,.15);
+margin-bottom:24px;
+}
+
+.hero h1{
+font-size:64px;
+line-height:1.05;
+margin-bottom:24px;
+}
+
+.hero p{
+font-size:20px;
+color:var(--muted);
+margin-bottom:35px;
+max-width:650px;
+}
+
+.btns{
+display:flex;
+gap:16px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:16px 28px;
+border-radius:14px;
+text-decoration:none;
+font-weight:600;
+transition:.35s;
+}
+
+.primary{
+background:linear-gradient(135deg,#4f8cff,#7d5cff);
+color:white;
+}
+
+.secondary{
+border:1px solid rgba(255,255,255,.15);
+background:rgba(255,255,255,.06);
+color:white;
+}
+
+.btn:hover{
+transform:translateY(-4px);
+}
+
+.photo-wrap{
+display:flex;
+justify-content:center;
+}
+
+.photo{
+width:420px;
+max-width:100%;
+border-radius:30px;
+overflow:hidden;
+background:rgba(255,255,255,.08);
+border:1px solid rgba(255,255,255,.15);
+box-shadow:0 40px 80px rgba(0,0,0,.35);
+}
+
+.photo img{
+width:100%;
+display:block;
+}
+
+.stats{
+margin-top:50px;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+}
+
+.stat{
+background:var(--card);
+backdrop-filter:blur(20px);
+border:1px solid var(--border);
+padding:24px;
+border-radius:22px;
+text-align:center;
+}
+
+.stat h3{
+font-size:36px;
+margin-bottom:6px;
+}
+
+section{
+padding:110px 0;
+}
+
+.title{
+text-align:center;
+margin-bottom:60px;
+}
+
+.title h2{
+font-size:46px;
+margin-bottom:16px;
+}
+
+.title p{
+color:var(--muted);
+max-width:700px;
+margin:auto;
+}
+
+.glass{
+background:var(--card);
+backdrop-filter:blur(20px);
+border:1px solid var(--border);
+border-radius:28px;
+}
+
+.about{
+padding:40px;
+font-size:18px;
+line-height:1.8;
+color:var(--muted);
+}
+
+.features{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:24px;
+}
+
+.feature{
+padding:32px;
+transition:.4s;
+}
+
+.feature:hover{
+transform:translateY(-8px);
+}
+
+.feature h3{
+margin-bottom:12px;
+font-size:22px;
+}
+
+.feature p{
+color:var(--muted);
+}
+
+.lessons{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:24px;
+}
+
+.lesson{
+padding:32px;
+}
+
+.lesson ul{
+margin-top:16px;
+padding-left:18px;
+color:var(--muted);
+}
+
+.price{
+text-align:center;
+padding:60px;
+}
+
+.price-number{
+font-size:72px;
+font-weight:800;
+background:linear-gradient(135deg,#4f8cff,#7d5cff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.reviews{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:24px;
+}
+
+.review{
+padding:30px;
+}
+
+.review p{
+color:var(--muted);
+margin-bottom:16px;
+}
+
+.review strong{
+display:block;
+}
+
+.contact{
+text-align:center;
+padding:50px;
+}
+
+.contact p{
+font-size:20px;
+margin:10px 0;
+color:var(--muted);
+}
+
+footer{
+padding:40px;
+text-align:center;
+border-top:1px solid rgba(255,255,255,.08);
+color:var(--muted);
+}
+
+.float-buttons{
+position:fixed;
+right:20px;
+bottom:20px;
+display:flex;
+flex-direction:column;
+gap:14px;
+z-index:1000;
+}
+
+.float-btn{
+width:60px;
+height:60px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+text-decoration:none;
+font-size:26px;
+background:white;
+box-shadow:0 10px 30px rgba(0,0,0,.3);
+transition:.3s;
+}
+
+.float-btn:hover{
+transform:scale(1.08);
+}
+
+.hidden{
+opacity:0;
+transform:translateY(50px);
+transition:1s;
+}
+
+.show{
+opacity:1;
+transform:translateY(0);
+}
+
+@media(max-width:900px){
+
+.hero-grid{
+grid-template-columns:1fr;
+text-align:center;
+}
+
+.hero h1{
+font-size:42px;
+}
+
+.stats{
+grid-template-columns:1fr;
+}
+
+.menu{
+display:none;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container">
+<nav>
+<div class="logo">English with Ivanna</div>
+
+<div class="menu">
+<a href="#about">Обо мне</a>
+<a href="#advantages">Преимущества</a>
+<a href="#reviews">Отзывы</a>
+<a href="#price">Стоимость</a>
+<a href="#contacts">Контакты</a>
+</div>
+</nav>
+</div>
+</header>
+
+<section class="hero">
+
+<div class="container">
+
+<div class="hero-grid">
+
+<div>
+
+<div class="badge">
+⭐ Английский для детей 7–16 лет
+</div>
+
+<h1>
+Английский без зубрёжки и стресса
+</h1>
+
+<p>
+Помогаю детям понимать английский язык,
+говорить увереннее и получать хорошие результаты
+в школе через современные и интересные занятия.
+</p>
+
+<div class="btns">
+<a href="#contacts" class="btn primary">Записаться</a>
+<a href="#reviews" class="btn secondary">Отзывы родителей</a>
+</div>
+
+<div class="stats">
+
+<div class="stat">
+<h3>50+</h3>
+<p>учеников</p>
+</div>
+
+<div class="stat">
+<h3>3</h3>
+<p>года практики</p>
+</div>
+
+<div class="stat">
+<h3>5.0</h3>
+<p>средняя оценка</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="photo-wrap">
+
+<div class="photo">
+<img src="teacher-photo.png" alt="Преподаватель">
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="about" class="hidden">
+
+<div class="container">
+
+<div class="title">
+<h2>Обо мне</h2>
+<p>Немного информации о преподавателе</p>
+</div>
+
+<div class="glass about">
+
+Здравствуйте!
+
+Меня зовут <b>Иванова Иванна Ивановна</b>.
+
+Я студентка филологического факультета МГУ и занимаюсь обучением детей английскому языку.
+
+На своих занятиях я стараюсь создать дружелюбную атмосферу, где ребёнок не боится ошибаться, активно участвует в уроке и постепенно начинает использовать английский язык в реальной речи.
+
+Моя цель — сделать обучение интересным и понятным, а не превращать его в скучную зубрёжку.
+
+</div>
+
+</div>
+
+</section>
+
+<section id="advantages" class="hidden">
+
+<div class="container">
+
+<div class="title">
+<h2>Почему родители выбирают меня</h2>
+</div>
+
+<div class="features">
+
+<div class="glass feature">
+<h3>🎯 Индивидуальный подход</h3>
+<p>Программа подстраивается под уровень и цели ребёнка.</p>
+</div>
+
+<div class="glass feature">
+<h3>📚 Современные материалы</h3>
+<p>Игры, карточки, интерактивные задания и практика.</p>
+</div>
+
+<div class="glass feature">
+<h3>💬 Разговорная практика</h3>
+<p>Ребёнок начинает говорить, а не только учить правила.</p>
+</div>
+
+<div class="glass feature">
+<h3>⭐ Поддержка</h3>
+<p>Помощь со школьной программой и домашними заданиями.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="hidden">
+
+<div class="container">
+
+<div class="title">
+<h2>Как проходят занятия</h2>
+</div>
+
+<div class="lessons">
+
+<div class="glass lesson">
+<h3>Младшие школьники</h3>
+<ul>
+<li>игровые упражнения</li>
+<li>карточки и визуальные материалы</li>
+<li>развитие интереса к языку</li>
+</ul>
+</div>
+
+<div class="glass lesson">
+<h3>Средняя школа</h3>
+<ul>
+<li>грамматика простым языком</li>
+<li>помощь по школьной программе</li>
+<li>подготовка к контрольным</li>
+</ul>
+</div>
+
+<div class="glass lesson">
+<h3>Разговорная практика</h3>
+<ul>
+<li>диалоги и общение</li>
+<li>произношение</li>
+<li>уверенность в речи</li>
+</ul>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="reviews" class="hidden">
+
+<div class="container">
+
+<div class="title">
+<h2>Отзывы родителей</h2>
+</div>
+
+<div class="reviews">
+
+<div class="glass review">
+<p>
+«Дочка стала увереннее отвечать на уроках и начала получать хорошие оценки по английскому.»
+</p>
+<strong>Анна, мама ученицы 4 класса</strong>
+</div>
+
+<div class="glass review">
+<p>
+«Очень доброжелательный преподаватель. Ребёнок занимается с удовольствием.»
+</p>
+<strong>Ольга, мама ученика 3 класса</strong>
+</div>
+
+<div class="glass review">
+<p>
+«За несколько месяцев заметно улучшились знания и понимание школьной программы.»
+</p>
+<strong>Елена, мама ученицы 6 класса</strong>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="price" class="hidden">
+
+<div class="container">
+
+<div class="title">
+<h2>Стоимость занятий</h2>
+</div>
+
+<div class="glass price">
+<div class="price-number">1000 ₽</div>
+<p>за индивидуальное занятие продолжительностью 60 минут</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="contacts" class="hidden">
+
+<div class="container">
+
+<div class="title">
+<h2>Контакты</h2>
+</div>
+
+<div class="glass contact">
+<p>📍 Верхний Волочёк</p>
+<p>📱 WhatsApp: +7 (900) 123-45-67</p>
+<p>✈ Telegram: @english_with_ivanna</p>
+<p>📧 english.teacher@example.com</p>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+© 2025 Иванова Иванна Ивановна • Репетитор английского языка
+</footer>
+
+<div class="float-buttons">
+
+<a class="float-btn"
+href="https://t.me/english_with_ivanna"
+target="_blank">
+✈
+</a>
+
+<a class="float-btn"
+href="https://wa.me/79001234567"
+target="_blank">
+💬
+</a>
+
+</div>
+
+<script>
+
+const hiddenElements = document.querySelectorAll('.hidden');
+
+const observer = new IntersectionObserver(entries => {
+
+entries.forEach(entry => {
+
+if(entry.isIntersecting){
+entry.target.classList.add('show');
+}
+
+});
+
+},{
+threshold:0.15
+});
+
+hiddenElements.forEach(el=>{
+observer.observe(el);
+});
+
+</script>
+
+</body>
+</html>
